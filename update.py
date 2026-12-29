@@ -57,13 +57,13 @@ def build(data):
         if m["status"] in ("FINISHED", "AWARDED"):
             if not isinstance(full.get("home"), int) or not isinstance(full.get("away"), int):
                 stop("%s v %s is finished but has no score." % (home, away))
-            games.append([week, home, full["home"], full["away"], away])
+            games.append([week, home, full["home"], full["away"], away, m["utcDate"]])
         elif m["status"] != "CANCELLED":
             fixtures.append([week, home, away, m["utcDate"]])
     total = len(games) + len(fixtures)
     if total != 380:
         stop("expected 380 matches, got %d." % total)
-    if len({(g[1], g[-1]) for g in games} | {(f[1], f[2]) for f in fixtures}) != 380:
+    if len({(g[1], g[4]) for g in games} | {(f[1], f[2]) for f in fixtures}) != 380:
         stop("the same match appears twice.")
     games.sort()
     fixtures.sort(key=lambda f: (f[3], f[1]))
